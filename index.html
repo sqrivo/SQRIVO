@@ -135,22 +135,25 @@ footer {
   font-size: 1rem;
   color: var(--ink-soft);
 }
+.meta { display: flex; flex-wrap: wrap; column-gap: 1.25rem; }
 
+a, button {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--trace);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .3em;
+}
 button {
   min-height: 44px;
   padding: 0;
   border: 0;
   background: none;
-  color: inherit;
   font: inherit;
-  text-decoration: underline;
-  text-decoration-color: var(--trace);
-  text-decoration-thickness: 2px;
-  text-underline-offset: .3em;
   cursor: pointer;
 }
-button:hover { color: var(--ink); }
-button:focus-visible { outline: 3px solid var(--trace); outline-offset: 4px; border-radius: 2px; }
+a:hover, button:hover { color: var(--ink); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--trace); outline-offset: 4px; border-radius: 2px; }
 
 /* Drawing */
 .trace, .signal { fill: none; stroke-width: 7; }
@@ -248,7 +251,7 @@ button:focus-visible { outline: 3px solid var(--trace); outline-offset: 4px; bor
 </main>
 
 <footer>
-  <p>© 2026 SQRIVO Technologies</p>
+  <p class="meta"><span>© 2026 SQRIVO Technologies</span> <a href="https://github.com/sqrivo">GitHub</a></p>
   <button type="button" id="toggle" hidden>Pause animation</button>
 </footer>
 
@@ -371,7 +374,7 @@ button:focus-visible { outline: 3px solid var(--trace); outline-offset: 4px; bor
   });
   addEventListener('pointermove', e => { pointer = { x: e.clientX, y: e.clientY }; pointerAt = performance.now(); }, { passive: true });
   addEventListener('click', e => {
-    if (moving && !e.target.closest('button') && live.length < 12) traces.forEach((_, i) => send(i, i * 60));
+    if (moving && !e.target.closest('a, button') && live.length < 12) traces.forEach((_, i) => send(i, i * 60));
   });
 
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
