@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager GTM-WBMXT552, which runs Google Analytics G-DC2J7EC5B6 -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WBMXT552"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>SQRIVO: Curiosity Builds the Future</title>
+<meta name="description" content="SQRIVO is a new technology company planning software, intelligent systems, games and robotics. Our full website is coming soon.">
+<link rel="canonical" href="https://sqrivo.com/">
+<meta name="theme-color" content="#F4F7FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101C35" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SQRIVO">
+<meta property="og:url" content="https://sqrivo.com/">
+<meta property="og:title" content="SQRIVO: Curiosity Builds the Future">
+<meta property="og:description" content="A new technology company. Our full website is coming soon.">
+<meta property="og:image" content="https://sqrivo.com/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A geometric squirrel whose tail is an S made of circuit traces, beside the words Curiosity Builds the Future.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+
+<style>
+@font-face {
+  font-family: "Funnel Display";
+  src: url("assets/funnel-display.woff2") format("woff2");
+  font-weight: 300 800;
+  font-display: swap;
+}
+
+:root {
+  --navy: #101C35;
+  --teal: #087E8B;
+  --amber: #F2A541;
+  --cloud: #F4F7FA;
+
+  --ground: var(--cloud);
+  --ink: var(--navy);
+  --ink-soft: #44506A;
+  --trace: var(--teal);
+
+  --pad: clamp(1.25rem, 4.5vw, 4.5rem);
+  /* Height of the drawing. The traces fill its bottom 15%. */
+  --art: min(62svh, 46vw);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: var(--navy);
+    --ink: var(--cloud);
+    --ink-soft: #B4BED0;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html { background: var(--ground); -webkit-text-size-adjust: 100%; }
+
+body {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 1.125rem/1.55 "Funnel Display", ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection { background: var(--amber); color: var(--navy); }
+
+header { padding: clamp(1.25rem, 3.4svh, 2.25rem) var(--pad) 0; }
+
+.wordmark {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  line-height: 1;
+}
+
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  align-items: end;
+  column-gap: clamp(1rem, 3vw, 3rem);
+  padding: 1.25rem var(--pad);
+}
+
+h1 {
+  position: relative;
+  padding-bottom: calc(var(--art) * .15 + clamp(1.25rem, 4svh, 2.5rem));
+  font-size: min(9.2vw, 18svh, 10.5rem);
+  font-weight: 600;
+  line-height: .94;
+  letter-spacing: -.035em;
+}
+
+.art {
+  display: block;
+  height: var(--art);
+  aspect-ratio: 478 / 530;
+  overflow: visible;   /* traces run out to the left edge of the window */
+  pointer-events: none;
+}
+
+.about {
+  grid-column: 1 / -1;
+  max-width: 38rem;
+  padding-top: clamp(1.25rem, 3.6svh, 2.25rem);
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+.about strong { display: block; font-weight: 600; color: var(--ink); }
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .25rem 1.5rem;
+  padding: 0 var(--pad) clamp(.75rem, 2.4svh, 1.5rem);
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--trace);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .3em;
+  cursor: pointer;
+}
+button:hover { color: var(--ink); }
+button:focus-visible { outline: 3px solid var(--trace); outline-offset: 4px; border-radius: 2px; }
+
+/* Drawing */
+.trace, .signal { fill: none; stroke-width: 7; }
+.trace { stroke: var(--trace); }
+.signal { stroke: var(--amber); stroke-width: 8; stroke-linecap: round; }
+.pin { fill: var(--ground); stroke: var(--trace); stroke-width: 5; }
+.ink { fill: var(--ink); }
+.gap { fill: var(--ground); }
+.gap-line { fill: none; stroke: var(--ground); }
+.limb { fill: none; stroke: var(--ink); stroke-width: 25; stroke-linecap: round; }
+.nut { fill: var(--amber); }
+.cap { fill: var(--trace); }
+.stem { stroke: var(--trace); stroke-width: 6; stroke-linecap: round; }
+
+.eye { transform-box: fill-box; transform-origin: center; }
+.moving .eye { animation: blink 5.4s 3s infinite; }
+@keyframes blink { 0%, 96%, 100% { transform: none; } 98% { transform: scaleY(.08); } }
+
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1100px) {
+  :root { --art: min(84vw, 37svh); }
+  body { font-size: 1.0625rem; line-height: 1.5; }
+  main { grid-template-columns: minmax(0, 1fr); align-content: start; padding-block: clamp(1.25rem, 3.5svh, 3rem) .75rem; }
+  h1 { padding-bottom: 0; font-size: min(17vw, 10svh, 9rem); }
+  .art { justify-self: end; margin-top: .5rem; }
+}
+/* Phones held sideways: keep the headline beside the drawing. */
+@media (max-height: 480px) and (min-width: 761px) {
+  :root { --art: min(70svh, 46vw); }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <p class="wordmark">SQRIVO</p>
+</header>
+
+<main>
+  <h1>Curiosity<br> Builds the<br> Future.</h1>
+
+  <svg class="art" viewBox="-264 -354 478 530" role="img" aria-label="A squirrel holding an acorn. Its tail is a letter S formed by six circuit traces.">
+    <defs>
+      <clipPath id="above-ground"><rect x="-400" y="-900" width="800" height="996.5"/></clipPath>
+    </defs>
+
+    <g id="traces">
+      <path class="trace" d="M-6000 100H0A100 100 0 0 0 30.9 -95.11A130 130 0 1 1 139.96 -328.99"/>
+      <path class="trace" d="M-6000 114H0A114 114 0 0 0 35.23 -108.42A116 116 0 1 1 157.28 -296.36"/>
+      <path class="trace" d="M-6000 128H0A128 128 0 0 0 39.55 -121.74A102 102 0 1 1 163.52 -261.85"/>
+      <path class="trace" d="M-6000 142H0A142 142 0 0 0 43.88 -135.05A88 88 0 1 1 158.42 -229.47"/>
+      <path class="trace" d="M-6000 156H0A156 156 0 0 0 48.21 -148.36A74 74 0 1 1 143.18 -202.1"/>
+      <path class="trace" d="M-6000 170H0A170 170 0 0 0 52.53 -161.68A60 60 0 1 1 118.35 -181.8"/>
+    </g>
+    <g id="signals"></g>
+    <g id="pins">
+      <circle class="pin" cx="139.96" cy="-328.99" r="6.5"/>
+      <circle class="pin" cx="157.28" cy="-296.36" r="6.5"/>
+      <circle class="pin" cx="163.52" cy="-261.85" r="6.5"/>
+      <circle class="pin" cx="158.42" cy="-229.47" r="6.5"/>
+      <circle class="pin" cx="143.18" cy="-202.1" r="6.5"/>
+      <circle class="pin" cx="118.35" cy="-181.8" r="6.5"/>
+    </g>
+
+    <g clip-path="url(#above-ground)">
+      <g id="squirrel">
+        <path class="ink" d="M10 89.5H-104C-170 70-206 6-190-62C-182-96-168-118-164-150L-84-170C-66-132-36-100 14-88Z"/>
+        <circle class="gap" r="96.5"/>
+        <circle class="ink" r="89.5"/>
+        <path class="ink" stroke="var(--ground)" stroke-width="7" d="M0 93H-156A17.500 17.500 0 0 1-156 58H-66Z"/>
+
+        <g id="head">
+          <path class="ink" d="M-106-232C-104-262-92-282-72-294C-64-270-66-246-78-220Z"/>
+          <path class="gap-line" stroke-width="14" stroke-linejoin="round" d="M-112-304C-101-280-99-262-106-243"/>
+          <path class="ink" d="M-212-166C-213-178-203-187-193-197C-184-222-168-238-148-246C-146-270-134-292-112-304C-101-282-100-266-105-248C-82-240-66-216-68-186C-70-150-98-128-134-130C-160-131-186-138-203-150C-209-155-212-160-212-166Z"/>
+          <g class="eye">
+            <circle class="gap" cx="-148" cy="-194" r="15"/>
+            <circle class="ink" id="pupil" cx="-152" cy="-193" r="8"/>
+          </g>
+        </g>
+
+        <path class="gap-line" stroke-width="39" stroke-linecap="round" d="M-112-60L-196-70"/>
+        <path class="limb" d="M-112-60L-196-70"/>
+
+        <g transform="translate(-226 -88) rotate(-12)">
+          <path class="gap" stroke="var(--ground)" stroke-width="13" stroke-linejoin="round" d="M-27-8C-26-24-14-31 0-31C14-31 26-24 27-8L21-4C22 16 12 28 0 36C-12 28-22 16-21-4Z"/>
+          <path class="nut" d="M-21-1H21C21 17 12 29 0 37C-12 29-21 17-21-1Z"/>
+          <path class="cap" d="M-27-11C-26-25-14-32 0-32C14-32 26-25 27-11A4 4 0 0 1 23-7H-23A4 4 0 0 1-27-11Z"/>
+          <path class="stem" d="M0-30V-41"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+
+  <p class="about">SQRIVO is a new technology company. We plan to build software, intelligent systems, games and robotics that solve real problems. <strong>Our full website is coming soon.</strong></p>
+</main>
+
+<footer>
+  <p>© 2026 SQRIVO Technologies</p>
+  <button type="button" id="toggle" hidden>Pause animation</button>
+</footer>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const svg = document.querySelector('.art');
+  const traces = [...$('traces').children];
+  const pins = [...$('pins').children];
+  const signals = $('signals');
+  const squirrel = $('squirrel'), head = $('head'), pupil = $('pupil'), toggle = $('toggle');
+
+  const DASH = 46;           // length of a signal
+  const SPEED = 560;         // drawing units per second
+  const REST = { x: -600, y: -190 };
+
+  let moving = false;
+  let live = [];             // signals in flight: { path, anim, length }
+  let nextSignal = 0, frame = 0, introUntil = 0;
+  let pointer = null, pointerAt = -Infinity;
+  let gaze = { ...REST };
+
+  const toDrawing = (x, y) => new DOMPoint(x, y).matrixTransform(svg.getScreenCTM().inverse());
+
+  // Start each trace just outside the window so drawing and signals begin at its edge.
+  function fitTraces() {
+    const x = Math.round(toDrawing(0, 0).x - 40);
+    for (const t of traces) t.setAttribute('d', t.getAttribute('d').replace(/^M-?[\d.]+/, 'M' + x));
+  }
+
+  function send(i, delay = 0) {
+    const path = traces[i].cloneNode();
+    const length = path.getTotalLength();
+    path.setAttribute('class', 'signal');
+    path.style.strokeDasharray = `${DASH} ${length + DASH * 2}`;
+    signals.append(path);
+
+    const duration = (length + DASH) / SPEED * 1000;
+    const anim = path.animate(
+      { strokeDashoffset: [DASH + 8, -length] },
+      { duration, delay, fill: 'both' }
+    );
+    const entry = { path, anim, length };
+    live.push(entry);
+
+    const glow = pins[i].animate(
+      [{ fill: '#F2A541', stroke: '#F2A541', r: 11 }, { fill: '#F2A541', stroke: '#F2A541', r: 6.5, offset: .25 }, {}],
+      { duration: 1800, delay: delay + duration * length / (length + DASH), easing: 'ease-out' }
+    );
+    entry.glow = glow;
+    anim.onfinish = () => { path.remove(); live = live.filter(s => s !== entry); };
+  }
+
+  // Where the newest visible signal is right now.
+  function watchedSignal() {
+    for (let i = live.length - 1; i >= 0; i--) {
+      const p = live[i].anim.effect.getComputedTiming().progress;
+      if (p > 0 && p < 1) return live[i].path.getPointAtLength(p * live[i].length);
+    }
+  }
+
+  function tick(now) {
+    if (now > introUntil && now > nextSignal) {
+      send(Math.floor(Math.random() * traces.length));
+      nextSignal = now + 900 + Math.random() * 900;
+    }
+
+    const target = (pointer && now - pointerAt < 2500) ? toDrawing(pointer.x, pointer.y) : watchedSignal() || REST;
+    gaze.x += (target.x - gaze.x) * .09;
+    gaze.y += (target.y - gaze.y) * .09;
+
+    const dx = gaze.x + 148, dy = gaze.y + 194;
+    const distance = Math.hypot(dx, dy) || 1;
+    const reach = Math.min(1, distance / 60) * 5.5;
+    pupil.setAttribute('cx', -148 + dx / distance * reach);
+    pupil.setAttribute('cy', -194 + dy / distance * reach);
+    const tilt = Math.max(-7, Math.min(7, -dy / distance * 9));
+    head.setAttribute('transform', `rotate(${tilt.toFixed(2)} -110 -145)`);
+
+    frame = requestAnimationFrame(tick);
+  }
+
+  function setMoving(on) {
+    moving = on;
+    document.documentElement.classList.toggle('moving', on);
+    toggle.textContent = on ? 'Pause animation' : 'Play animation';
+    for (const a of svg.getAnimations({ subtree: true })) if (!(a instanceof CSSAnimation)) on ? a.play() : a.pause();
+    cancelAnimationFrame(frame);
+    if (on) frame = requestAnimationFrame(tick);
+  }
+
+  // Traces draw in, the squirrel peeks over them, then hops up.
+  function intro() {
+    traces.forEach((t, i) => {
+      const length = t.getTotalLength();
+      t.animate(
+        { strokeDasharray: [`${length} ${length}`, `${length} ${length}`], strokeDashoffset: [length, 0] },
+        { duration: 1500, delay: i * 70, easing: 'cubic-bezier(.55,0,.2,1)', fill: 'backwards' }
+      );
+      pins[i].animate({ opacity: [0, 1] }, { duration: 200, delay: 1400 + i * 70, fill: 'backwards' });
+    });
+    squirrel.animate([
+      { transform: 'translateY(420px)', easing: 'cubic-bezier(.2,.8,.3,1)' },
+      { transform: 'translateY(205px)', offset: .25 },
+      { transform: 'translateY(205px)', offset: .66, easing: 'cubic-bezier(.3,0,.2,1)' },
+      { transform: 'translateY(-14px)', offset: .88, easing: 'ease-in' },
+      { transform: 'none' }
+    ], { duration: 1900, delay: 800, fill: 'backwards' });
+    introUntil = performance.now() + 2500;
+  }
+
+  fitTraces();
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => setMoving(!moving));
+
+  addEventListener('resize', () => {
+    for (const s of live) { s.anim.cancel(); s.glow.cancel(); s.path.remove(); }
+    live = [];
+    fitTraces();
+  });
+  addEventListener('pointermove', e => { pointer = { x: e.clientX, y: e.clientY }; pointerAt = performance.now(); }, { passive: true });
+  addEventListener('click', e => {
+    if (moving && !e.target.closest('button') && live.length < 12) traces.forEach((_, i) => send(i, i * 60));
+  });
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setMoving(false);
+  } else {
+    intro();
+    setMoving(true);
+  }
+})();
+</script>
+</body>
+</html>
