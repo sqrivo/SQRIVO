@@ -31,6 +31,7 @@ Then visit <http://localhost:8000>.
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Browser tab and phone home screen icons |
 | `assets/share.png` | Preview image shown when the link is shared |
 | `assets/funnel-display.woff2` | Funnel Display font (licence alongside it) |
+| `sitemap.xml`, `robots.txt` | Tell search engines which pages there are and that they may read them all |
 | `brand/` | SQRIVO's logo, and cover images for its social profiles |
 
 ## Rights
